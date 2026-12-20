@@ -100,7 +100,10 @@
             <h1 class="text-sm font-extrabold tracking-wide leading-tight truncate text-white" id="headerTitle">
               KALENDAR <span class="theme-gold-text">MATIS</span>
             </h1>
-            <p class="text-[11px] text-blue-200/80 truncate" id="headerSubtitle">Q1 2027 • Jadual Grafik &amp; Video</p>
+            <div class="flex items-center gap-1.5">
+              <p class="text-[11px] text-blue-200/80 truncate" id="headerSubtitle">Q1 2027 • Jadual Grafik & Video</p>
+              <span id="cloudSyncBadge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-500/30 text-slate-200 shrink-0">Memuat...</span>
+            </div>
           </div>
         </div>
         <!-- Right Buttons -->
@@ -181,7 +184,7 @@
             </div>
           </div>
           <p class="text-[10px] text-emerald-100/75 mt-3 leading-relaxed">
-            Kiraan detik &amp; 3 tarikh penting di atas <strong>diselaraskan automatik</strong> dengan acara terdekat. Klik kad hijau untuk sunting sasaran atau tukar mod di <strong>Tetapan</strong>.
+            Kiraan detik & 3 tarikh penting di atas <strong>diselaraskan automatik</strong> dengan acara terdekat. Klik kad hijau untuk sunting sasaran atau tukar mod di <strong>Tetapan</strong>.
           </p>
         </div>
 
@@ -210,7 +213,7 @@
           <div class="w-full h-2.5 bg-navy-950/70 rounded-full overflow-hidden">
             <div id="homeProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
-          <p class="text-[11px] text-slate-400 card-muted mt-2" id="homeProgressText">0 daripada 22 tugasan (poster &amp; video) telah siap.</p>
+          <p class="text-[11px] text-slate-400 card-muted mt-2" id="homeProgressText">0 daripada 22 tugasan (poster & video) telah siap.</p>
         </div>
       </section>
 
@@ -286,7 +289,7 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <h2 class="text-lg font-extrabold text-white card-title">Senarai Tugasan</h2>
-              <p class="text-[11px] text-slate-400 card-muted">Poster &amp; Video Sorotan Q1 2027</p>
+              <p class="text-[11px] text-slate-400 card-muted">Poster & Video Sorotan Q1 2027</p>
             </div>
             <button onclick="openAddEventModal(state.taskTab)" class="px-3 py-1.5 rounded-xl theme-accent-btn hover:opacity-90 text-white text-xs font-bold shadow active:scale-95 transition">
               + Tugasan
@@ -368,7 +371,7 @@
           </div>
           <div class="min-w-0">
             <div class="text-sm font-extrabold text-white truncate" id="drawerTitle">KALENDAR MATIS</div>
-            <div class="text-[10px] text-blue-200/80 truncate" id="drawerSubtitle">Q1 2027 • Jadual Grafik &amp; Video</div>
+            <div class="text-[10px] text-blue-200/80 truncate" id="drawerSubtitle">Q1 2027 • Jadual Grafik & Video</div>
           </div>
         </div>
         <button id="closeDrawerBtn" class="w-8 h-8 rounded-lg bg-navy-800 text-white flex items-center justify-center shrink-0">✕</button>
@@ -381,10 +384,10 @@
         <button onclick="drawerNav('tugasan', 'video')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-navy-800 transition">🎬 Video Sorotan</button>
         <button onclick="drawerNav('berulang')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-navy-800 transition">🔁 Slot Berulang</button>
         <div class="border-t border-navy-600/50 my-2"></div>
-        <button onclick="closeDrawer(); openSettingsModal();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 transition">⚙️ Tetapan &amp; Urus Data</button>
+        <button onclick="closeDrawer(); openSettingsModal();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 transition">⚙️ Tetapan & Urus Data</button>
       </div>
       <div class="p-4 border-t border-navy-600/50 text-[11px] text-slate-400" id="drawerFooter">
-        KALENDAR MATIS v2.1.0 · Dikemas kini 2026-12-20
+        KALENDAR MATIS v2.2.0 · Cloud Auto-Sync
       </div>
     </aside>
 
@@ -392,7 +395,7 @@
     <div id="searchModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-start justify-center p-4 pt-16">
       <div class="w-full max-w-md rounded-2xl theme-card-surface border border-navy-600 p-4 shadow-2xl card-surface">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-bold text-white card-title">Cari Tugasan &amp; Acara</h3>
+          <h3 class="text-sm font-bold text-white card-title">Cari Tugasan & Acara</h3>
           <button onclick="closeSearchModal()" class="text-slate-400 hover:text-white">✕</button>
         </div>
         <input type="text" id="searchInput" placeholder="Taip cth: Merentas Desa, Ramadan, Poster..." class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500">
@@ -553,7 +556,7 @@
     <div id="settingsModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
       <div class="w-full max-w-md rounded-2xl theme-card-surface border border-navy-600 p-4 shadow-2xl max-h-[90vh] overflow-y-auto card-surface">
         <div class="flex items-center justify-between mb-3 sticky top-0 bg-inherit pb-2 border-b border-navy-600/50">
-          <h3 class="text-base font-extrabold text-white card-title">⚙️ Tetapan &amp; Urus Data</h3>
+          <h3 class="text-base font-extrabold text-white card-title">⚙️ Tetapan & Urus Data</h3>
           <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-navy-700 text-white flex items-center justify-center">✕</button>
         </div>
 
@@ -633,7 +636,7 @@
 
           <!-- 4. Categories -->
           <div class="space-y-2 pt-3 border-t border-navy-600/50">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-purple-300">4. Label &amp; Warna Kategori</h4>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-purple-300">4. Label & Warna Kategori</h4>
             <div id="settingsCategoriesList" class="space-y-2"></div>
           </div>
 
@@ -651,6 +654,9 @@
                 <input type="file" id="importJsonInput" accept="application/json" class="hidden" onchange="importDataJSON(event)">
               </label>
             </div>
+            <button onclick="syncFromCloud()" class="w-full py-2 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-300 text-xs font-bold">
+              🔄 Sync Sekarang dari Google Sheet
+            </button>
             <button onclick="resetToDefaultData()" class="w-full py-2 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-bold">
               ↺ Reset ke Data Asal MATIS Q1 2027
             </button>
@@ -670,12 +676,14 @@
      *************************************************************/
     const STORAGE_KEY = 'matis_kalendar_q1_2027_v2';
     const TODAY_ISO = '2026-12-20';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbycrFZAzPQdjoeGpZSIblYiOAh9TuthU70G30oGICjuXNdSpBeLDz395SEgx0MrQDlL4g/exec';
+    let syncTimeout = null;
 
     const defaultSettings = {
       appTitle: 'KALENDAR MATIS',
       appSubtitle: 'Q1 2027 • Jadual Grafik & Video',
       appLocation: 'MATIS · Kuala Lumpur · Q1 2027',
-      appFooter: 'KALENDAR MATIS v2.1.0 · Dikemas kini 2026-12-20',
+      appFooter: 'KALENDAR MATIS v2.2.0 · Cloud Auto-Sync',
       logoEmoji: '📅',
       logoImage: '',
       autoCountdown: true,
@@ -756,8 +764,15 @@
     const DAY_NAMES = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
 
     /*************************************************************
-     * PERSISTENCE & HELPERS
+     * PERSISTENCE & CLOUD AUTO-SYNC (GOOGLE APPS SCRIPT)
      *************************************************************/
+    function setSyncBadge(text, cls) {
+      const b = document.getElementById('cloudSyncBadge');
+      if (!b) return;
+      b.textContent = text;
+      b.className = `text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${cls}`;
+    }
+
     function loadData() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -771,17 +786,72 @@
           console.error('Gagal baca localStorage', e);
         }
       } else {
-        saveData();
+        saveData(false);
       }
     }
 
-    function saveData() {
+    async function syncFromCloud() {
+      setSyncBadge('Menyegerak...', 'bg-amber-500/30 text-amber-200');
+      try {
+        const res = await fetch(GAS_URL);
+        const json = await res.json();
+        if (json.status === 'ok' && json.data) {
+          const parsed = json.data;
+          if (parsed.settings) state.settings = { ...defaultSettings, ...parsed.settings, colors: { ...defaultSettings.colors, ...(parsed.settings.colors || {}) } };
+          if (parsed.categories) state.categories = parsed.categories;
+          if (parsed.recurring) state.recurring = parsed.recurring;
+          if (parsed.events) state.events = parsed.events;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            settings: state.settings,
+            categories: state.categories,
+            recurring: state.recurring,
+            events: state.events
+          }));
+          applyBrandingAndColors();
+          renderAll();
+          setSyncBadge('Cloud Sync', 'bg-emerald-500/30 text-emerald-200');
+        } else {
+          await syncToCloud();
+        }
+      } catch (err) {
+        console.warn('Mod offline / gagal tarik data:', err);
+        setSyncBadge('Offline', 'bg-rose-500/30 text-rose-200');
+      }
+    }
+
+    async function syncToCloud() {
+      setSyncBadge('Menyimpan...', 'bg-blue-500/30 text-blue-200');
+      try {
+        await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            data: {
+              settings: state.settings,
+              categories: state.categories,
+              recurring: state.recurring,
+              events: state.events
+            }
+          })
+        });
+        setSyncBadge('Cloud Sync', 'bg-emerald-500/30 text-emerald-200');
+      } catch (err) {
+        console.warn('Gagal simpan ke Cloud:', err);
+        setSyncBadge('Offline', 'bg-rose-500/30 text-rose-200');
+      }
+    }
+
+    function saveData(shouldSync = true) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         settings: state.settings,
         categories: state.categories,
         recurring: state.recurring,
         events: state.events
       }));
+      if (shouldSync) {
+        clearTimeout(syncTimeout);
+        syncTimeout = setTimeout(() => syncToCloud(), 600);
+      }
     }
 
     function getCat(key) {
@@ -971,7 +1041,6 @@
         target = upcomingAll[0];
       }
 
-      // Dynamically update the 3 key date pills in the emerald hero card
       const pillsWrap = document.getElementById('heroKeyDatesGrid');
       if (pillsWrap) {
         const top3 = upcomingAll.slice(0, 3);
@@ -1461,14 +1530,12 @@
       document.getElementById('colEmeraldStart').value = s.colors.emeraldStart;
       document.getElementById('colEmeraldEnd').value = s.colors.emeraldEnd;
 
-      // Countdown target selector
       const autoCheck = document.getElementById('setAutoCountdown');
       if (autoCheck) autoCheck.checked = s.autoCountdown !== false && (s.countdownTargetId === 'auto' || !s.countdownTargetId);
       const sel = document.getElementById('setCountdownTarget');
       sel.innerHTML = `<option value="auto" ${s.countdownTargetId === 'auto' ? 'selected' : ''}>Automatik (Tugasan / Acara Terdekat)</option>` +
         state.events.map(e => `<option value="${e.id}" ${s.countdownTargetId === e.id ? 'selected' : ''}>${e.title} (${e.dueDate || e.date})</option>`).join('');
 
-      // Categories list
       document.getElementById('settingsCategoriesList').innerHTML = state.categories.map((c, idx) => `
         <div class="flex items-center gap-2">
           <input type="color" data-cat-color="${idx}" value="${c.color}" class="w-10 h-9 rounded-lg cursor-pointer bg-transparent shrink-0">
@@ -1704,6 +1771,7 @@
       renderAll();
       updateCountdown();
       setInterval(updateCountdown, 1000);
+      syncFromCloud();
     });
   </script>
 </body>
