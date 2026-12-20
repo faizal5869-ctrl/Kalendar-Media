@@ -1,0 +1,15 @@
+{
+  "name": "Kalendar MATIS",
+  "short_name": "MATIS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#060d21",
+  "theme_color": "#060d21",
+  "icons": [
+    {
+      "src": "LOGO-BRIGED-MEDIA-CROP.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
