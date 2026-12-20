@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KALENDAR MATIS · Q1 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060d21',
+              900: '#0c1738',
+              800: '#111e44',
+              700: '#152552',
+              600: '#243a75',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-navy: #060d21;
+      --bg-navy-end: #0c1738;
+      --card-surface: #111e44;
+      --accent-blue: #2563eb;
+      --accent-gold: #fbbf24;
+      --emerald-start: #0e6b43;
+      --emerald-end: #148554;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-navy-end) 100%);
+      min-height: 100vh;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html:not(.dark) body {
+      background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+      color: #0f172a;
+    }
+    .emerald-card {
+      background: linear-gradient(135deg, var(--emerald-start) 0%, var(--emerald-end) 100%);
+    }
+    .hero-blue-card {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, #1e40af 100%);
+    }
+    .theme-card-surface {
+      background-color: var(--card-surface);
+    }
+    html:not(.dark) .theme-card-surface {
+      background-color: #ffffff;
+    }
+    .theme-accent-btn {
+      background-color: var(--accent-blue);
+    }
+    .theme-gold-text {
+      color: var(--accent-gold);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- App Container -->
+  <div id="app" class="max-w-md mx-auto min-h-screen flex flex-col relative pb-24 shadow-2xl border-x border-transparent md:border-navy-600/30">
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-40 px-4 py-3 bg-[#09122c]/90 backdrop-blur-md border-b border-navy-600/50 transition-colors duration-200" id="mainHeader">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Hamburger Menu -->
+          <button id="openDrawerBtn" aria-label="Buka Menu" class="w-10 h-10 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600/60 flex items-center justify-center text-white shrink-0 active:scale-95 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <!-- Brand Logo -->
+          <div id="headerLogoBox" onclick="openSettingsModal()" class="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center text-xl shrink-0 overflow-hidden cursor-pointer active:scale-95 transition" title="Klik untuk sunting penjenamaan">
+            <span id="headerLogoEmoji">📅</span>
+            <img id="headerLogoImg" src="" alt="Logo" class="w-full h-full object-cover hidden">
+          </div>
+          <!-- Title & Subtitle -->
+          <div class="min-w-0 cursor-pointer" onclick="openSettingsModal()" title="Klik untuk sunting tajuk">
+            <h1 class="text-sm font-extrabold tracking-wide leading-tight truncate text-white" id="headerTitle">
+              KALENDAR <span class="theme-gold-text">MATIS</span>
+            </h1>
+            <p class="text-[11px] text-blue-200/80 truncate" id="headerSubtitle">Q1 2027 • Jadual Grafik &amp; Video</p>
+          </div>
+        </div>
+        <!-- Right Buttons -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="quickEditToggleBtn" onclick="toggleQuickEdit()" aria-label="Mod Sunting Pantas" title="Mod Sunting Pantas" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600/60 flex items-center justify-center text-slate-300 active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+          </button>
+          <button id="openSearchBtn" aria-label="Cari Acara" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600/60 flex items-center justify-center text-white active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <button id="themeToggleBtn" aria-label="Tukar Tema" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-600/60 flex items-center justify-center text-amber-300 active:scale-95 transition">
+            <svg id="iconSun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+            <svg id="iconMoon" class="w-4 h-4 hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Quick Edit Active Banner -->
+      <div id="quickEditBanner" class="hidden mt-2 px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold flex items-center justify-between">
+        <span>✏️ Mod Sunting Pantas AKTIF — Klik mana-mana item untuk edit terus</span>
+        <button onclick="toggleQuickEdit()" class="underline">Tutup</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEWS -->
+    <main class="flex-1 px-4 pt-4 space-y-4">
+
+      <!-- VIEW 1: UTAMA -->
+      <section id="view-utama" class="space-y-4">
+        <!-- Hero Blue Card -->
+        <div class="hero-blue-card rounded-2xl p-4 shadow-lg border border-blue-400/30 text-white">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-extrabold tracking-tight" id="heroDateText">Ahad, 20 Disember 2026</h2>
+              <p class="theme-gold-text font-semibold text-sm mt-1 flex items-center gap-1.5">
+                <span>☪</span> <span id="heroHijriText">10 Rejab 1448H</span>
+              </p>
+              <p class="text-xs text-blue-100/90 mt-2" id="heroLocationText">MATIS · Kuala Lumpur · Q1 2027</p>
+            </div>
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button onclick="goToToday()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-semibold backdrop-blur-sm transition active:scale-95">
+                Hari Ini
+              </button>
+              <button onclick="openSettingsModal()" class="px-3 py-1 rounded-xl bg-black/20 hover:bg-black/30 border border-white/15 text-[10px] font-semibold transition active:scale-95">
+                ✎ Edit Info
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emerald Green Countdown Card -->
+        <div class="emerald-card rounded-2xl p-4 shadow-lg border border-emerald-400/30 text-white relative">
+          <div class="flex items-center justify-between text-xs text-emerald-100/90 font-medium">
+            <span class="flex items-center gap-1.5"><span>🎯</span> Tugasan Seterusnya</span>
+            <div class="flex items-center gap-1.5">
+              <span id="nextTaskBadge" class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider">VIDEO</span>
+              <button onclick="editCurrentCountdownTarget()" class="px-2 py-0.5 rounded-full bg-black/25 hover:bg-black/40 text-[10px] font-bold" title="Sunting Tugasan">✎</button>
+            </div>
+          </div>
+          <div class="mt-2 cursor-pointer" onclick="editCurrentCountdownTarget()">
+            <h3 class="text-lg font-extrabold leading-snug" id="nextTaskTitle">Video Sorotan Mei–Disember 2026</h3>
+            <p class="theme-gold-text text-2xl font-extrabold tracking-tight mt-1 font-mono" id="countdownDisplay">11H 13J 45M 12S</p>
+            <p class="text-xs text-emerald-100/90 mt-0.5" id="nextTaskDateInfo">Tarikh Siap: Khamis, 31 Disember 2026</p>
+          </div>
+
+          <!-- Mini Pill Grid of Upcoming Key Dates -->
+          <div class="grid grid-cols-3 gap-2 mt-4" id="heroKeyDatesGrid">
+            <div onclick="openDateSheet('2026-12-31')" class="cursor-pointer rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 p-2.5 text-center transition">
+              <div class="text-[10px] text-emerald-100 uppercase font-semibold">31 Dis</div>
+              <div class="text-xs font-bold mt-0.5 truncate">Video 2026</div>
+            </div>
+            <div onclick="openDateSheet('2027-01-01')" class="cursor-pointer rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 p-2.5 text-center transition">
+              <div class="text-[10px] text-emerald-100 uppercase font-semibold">1 Jan</div>
+              <div class="text-xs font-bold mt-0.5 truncate">Silaturahim</div>
+            </div>
+            <div onclick="openDateSheet('2027-01-06')" class="cursor-pointer rounded-xl bg-white text-emerald-900 shadow p-2.5 text-center transition">
+              <div class="text-[10px] uppercase font-bold">6 Jan</div>
+              <div class="text-xs font-extrabold mt-0.5 truncate">Israk Mikraj</div>
+            </div>
+          </div>
+          <p class="text-[10px] text-emerald-100/75 mt-3 leading-relaxed">
+            Kiraan detik &amp; 3 tarikh penting di atas <strong>diselaraskan automatik</strong> dengan acara terdekat. Klik kad hijau untuk sunting sasaran atau tukar mod di <strong>Tetapan</strong>.
+          </p>
+        </div>
+
+        <!-- Summary Stats Grid -->
+        <div class="grid grid-cols-3 gap-3">
+          <div onclick="switchTab('tugasan', 'poster')" class="cursor-pointer rounded-2xl theme-card-surface border border-navy-600/60 p-3.5 text-center hover:border-blue-500/60 transition card-surface">
+            <div class="text-2xl font-extrabold text-blue-400" id="statPosterCount">17</div>
+            <div class="text-[11px] font-medium text-slate-300 card-muted mt-0.5" id="statPosterLabel">Poster Q1</div>
+          </div>
+          <div onclick="switchTab('tugasan', 'video')" class="cursor-pointer rounded-2xl theme-card-surface border border-navy-600/60 p-3.5 text-center hover:border-purple-500/60 transition card-surface">
+            <div class="text-2xl font-extrabold text-purple-400" id="statVideoCount">4+1</div>
+            <div class="text-[11px] font-medium text-slate-300 card-muted mt-0.5" id="statVideoLabel">Video Sorotan</div>
+          </div>
+          <div onclick="switchTab('berulang')" class="cursor-pointer rounded-2xl theme-card-surface border border-navy-600/60 p-3.5 text-center hover:border-emerald-500/60 transition card-surface">
+            <div class="text-2xl font-extrabold text-emerald-400" id="statRecCount">3</div>
+            <div class="text-[11px] font-medium text-slate-300 card-muted mt-0.5" id="statRecLabel">Slot Berulang</div>
+          </div>
+        </div>
+
+        <!-- Upcoming Progress Card -->
+        <div class="rounded-2xl theme-card-surface border border-navy-600/60 p-4 card-surface">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-sm font-bold text-white card-title">Kemajuan Tugasan Q1 2027</h4>
+            <span class="text-xs font-bold text-blue-400" id="homeProgressPercent">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-navy-950/70 rounded-full overflow-hidden">
+            <div id="homeProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400 card-muted mt-2" id="homeProgressText">0 daripada 22 tugasan (poster &amp; video) telah siap.</p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: KALENDAR -->
+      <section id="view-kalendar" class="hidden space-y-3">
+        <div class="rounded-2xl theme-card-surface border border-navy-600/60 p-4 card-surface">
+          <!-- Month Header Controls -->
+          <div class="flex items-center justify-between gap-2">
+            <button id="prevMonthBtn" class="w-9 h-9 rounded-xl bg-navy-700 border border-navy-600/60 flex items-center justify-center text-white active:scale-95 transition card-btn">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="text-center min-w-0">
+              <h2 class="text-base font-extrabold text-white card-title truncate" id="calMonthTitle">Disember 2026</h2>
+              <p class="text-[11px] text-blue-300/80 card-muted truncate" id="calHijriRange">21 Jamadilakhir – 21 Rejab 1448H</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="goToToday()" class="px-2.5 py-1.5 rounded-xl bg-navy-700 border border-navy-600/60 text-[11px] font-semibold text-white card-btn active:scale-95">Hari Ini</button>
+              <button id="nextMonthBtn" class="w-9 h-9 rounded-xl bg-navy-700 border border-navy-600/60 flex items-center justify-center text-white active:scale-95 transition card-btn">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Segmented Toggle: Bulan | Tahun -->
+          <div class="grid grid-cols-2 p-1 rounded-xl bg-navy-950/70 mt-3 border border-navy-600/40" id="calViewToggle">
+            <button id="btnModeMonth" onclick="setCalMode('month')" class="py-1.5 rounded-lg text-xs font-bold theme-accent-btn text-white shadow transition">Bulan</button>
+            <button id="btnModeYear" onclick="setCalMode('year')" class="py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Tahun</button>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-1" id="calFilterPillsContainer"></div>
+
+          <!-- Monthly Grid Container -->
+          <div id="monthlyGridWrapper" class="mt-3">
+            <div class="grid grid-cols-7 text-center text-[10px] font-bold tracking-wider mb-2">
+              <div class="text-rose-400">AHD</div>
+              <div class="text-slate-400">ISN</div>
+              <div class="text-slate-400">SEL</div>
+              <div class="text-slate-400">RAB</div>
+              <div class="text-slate-400">KHA</div>
+              <div class="text-slate-400">JUM</div>
+              <div class="text-rose-400">SAB</div>
+            </div>
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <!-- Year Overview Grid Container -->
+          <div id="yearGridWrapper" class="hidden mt-3 grid grid-cols-2 gap-2.5"></div>
+
+          <!-- Legend -->
+          <div id="calLegend" class="flex flex-wrap items-center justify-center gap-3 mt-4 pt-3 border-t border-navy-600/40 text-[10px] text-slate-300 card-muted"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: AGENDA -->
+      <section id="view-agenda" class="hidden space-y-3">
+        <div class="rounded-2xl theme-card-surface border border-navy-600/60 p-4 card-surface">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-extrabold text-white card-title">Agenda MATIS</h2>
+            <button onclick="openAddEventModal('acara')" class="px-3 py-1.5 rounded-xl theme-accent-btn hover:opacity-90 text-white text-xs font-bold shadow active:scale-95 transition">
+              + Acara
+            </button>
+          </div>
+          <!-- Category Filter Pills for Agenda -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2" id="agendaFilterPillsContainer"></div>
+          <div id="agendaListContainer" class="mt-2 space-y-5"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: TUGASAN -->
+      <section id="view-tugasan" class="hidden space-y-3">
+        <div class="rounded-2xl theme-card-surface border border-navy-600/60 p-4 card-surface">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white card-title">Senarai Tugasan</h2>
+              <p class="text-[11px] text-slate-400 card-muted">Poster &amp; Video Sorotan Q1 2027</p>
+            </div>
+            <button onclick="openAddEventModal(state.taskTab)" class="px-3 py-1.5 rounded-xl theme-accent-btn hover:opacity-90 text-white text-xs font-bold shadow active:scale-95 transition">
+              + Tugasan
+            </button>
+          </div>
+
+          <!-- Toggle Poster | Video -->
+          <div class="grid grid-cols-2 p-1 rounded-xl bg-navy-950/70 border border-navy-600/40 mb-3">
+            <button id="taskTabPoster" onclick="setTaskTab('poster')" class="py-2 rounded-lg text-xs font-bold theme-accent-btn text-white shadow transition">Poster (17)</button>
+            <button id="taskTabVideo" onclick="setTaskTab('video')" class="py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Video (5)</button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mb-4">
+            <div class="flex justify-between text-[11px] font-semibold mb-1">
+              <span class="text-slate-300 card-muted" id="taskProgressLabel">Kemajuan Poster</span>
+              <span class="text-emerald-400" id="taskProgressCount">0/17 Siap</span>
+            </div>
+            <div class="w-full h-2 bg-navy-950/70 rounded-full overflow-hidden">
+              <div id="taskProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div id="taskListContainer" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: BERULANG -->
+      <section id="view-berulang" class="hidden space-y-3">
+        <div class="rounded-2xl theme-card-surface border border-navy-600/60 p-4 card-surface">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-lg font-extrabold text-white card-title">Jadual Berulang</h2>
+            <button onclick="openAddRecurringModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow active:scale-95 transition">
+              + Slot
+            </button>
+          </div>
+          <p class="text-xs text-slate-400 card-muted mb-3">Tambah, sunting, aktif/nyahaktif atau padam rutin mingguan.</p>
+
+          <div class="space-y-2.5" id="recurringScheduleList"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FIXED BOTTOM NAVIGATION BAR -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-[#09122c]/95 backdrop-blur-md border-t border-navy-600/60 px-2 py-1.5" id="bottomNav">
+      <div class="grid grid-cols-5 gap-1">
+        <button data-tab="utama" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-blue-600/25 text-blue-300 font-semibold transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5z"/></svg>
+          <span class="text-[10px]">Utama</span>
+        </button>
+        <button data-tab="kalendar" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span class="text-[10px]">Kalendar</span>
+        </button>
+        <button data-tab="agenda" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          <span class="text-[10px]">Agenda</span>
+        </button>
+        <button data-tab="tugasan" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="text-[10px]">Tugasan</span>
+        </button>
+        <button data-tab="berulang" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span class="text-[10px]">Berulang</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- SLIDE-OUT NAVIGATION DRAWER -->
+    <div id="drawerBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="navDrawer" class="fixed top-0 left-0 h-full w-72 max-w-[82vw] bg-[#0a1430] border-r border-navy-600/60 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+      <div class="p-4 border-b border-navy-600/50 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-xl shrink-0 overflow-hidden">
+            <span id="drawerLogoEmoji">📅</span>
+            <img id="drawerLogoImg" src="" alt="Logo" class="w-full h-full object-cover hidden">
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-white truncate" id="drawerTitle">KALENDAR MATIS</div>
+            <div class="text-[10px] text-blue-200/80 truncate" id="drawerSubtitle">Q1 2027 • Jadual Grafik &amp; Video</div>
+          </div>
+        </div>
+        <button id="closeDrawerBtn" class="w-8 h-8 rounded-lg bg-navy-800 text-white flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div class="flex-1 p-3 space-y-1 overflow-y-auto">
+        <button onclick="drawerNav('utama')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-navy-800 transition">🏠 Utama</button>
+        <button onclick="drawerNav('kalendar')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-navy-800 transition">📅 Kalendar</button>
+        <button onclick="drawerNav('agenda')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-navy-800 transition">📋 Agenda</button>
+        <button onclick="drawerNav('tugasan', 'poster')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-navy-800 transition">🖼️ Poster</button>
+        <button onclick="drawerNav('tugasan', 'video')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-navy-800 transition">🎬 Video Sorotan</button>
+        <button onclick="drawerNav('berulang')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-navy-800 transition">🔁 Slot Berulang</button>
+        <div class="border-t border-navy-600/50 my-2"></div>
+        <button onclick="closeDrawer(); openSettingsModal();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 transition">⚙️ Tetapan &amp; Urus Data</button>
+      </div>
+      <div class="p-4 border-t border-navy-600/50 text-[11px] text-slate-400" id="drawerFooter">
+        KALENDAR MATIS v2.1.0 · Dikemas kini 2026-12-20
+      </div>
+    </aside>
+
+    <!-- SEARCH MODAL -->
+    <div id="searchModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-start justify-center p-4 pt-16">
+      <div class="w-full max-w-md rounded-2xl theme-card-surface border border-navy-600 p-4 shadow-2xl card-surface">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-white card-title">Cari Tugasan &amp; Acara</h3>
+          <button onclick="closeSearchModal()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <input type="text" id="searchInput" placeholder="Taip cth: Merentas Desa, Ramadan, Poster..." class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500">
+        <div id="searchResults" class="mt-3 max-h-64 overflow-y-auto space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- DATE DETAIL BOTTOM SHEET MODAL -->
+    <div id="dateSheetModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-end justify-center">
+      <div class="w-full max-w-md rounded-t-3xl theme-card-surface border-t border-navy-600 p-5 shadow-2xl max-h-[82vh] overflow-y-auto card-surface">
+        <div class="w-12 h-1.5 bg-navy-600 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <h3 class="text-base font-extrabold text-white card-title" id="sheetDateTitle">31 Disember 2026</h3>
+            <p class="text-xs theme-gold-text" id="sheetHijriTitle">21 Rejab 1448H</p>
+          </div>
+          <button onclick="closeDateSheet()" class="w-8 h-8 rounded-full bg-navy-700 text-white flex items-center justify-center">✕</button>
+        </div>
+        <div id="sheetItemsList" class="space-y-2.5 mb-4"></div>
+        <button onclick="openAddEventFromSheet()" class="w-full py-2.5 rounded-xl theme-accent-btn hover:opacity-90 text-white text-sm font-bold shadow active:scale-95 transition">
+          + Tambah Acara / Tugasan pada Tarikh Ini
+        </button>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT EVENT MODAL (FULL CRUD) -->
+    <div id="eventFormModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-2xl theme-card-surface border border-navy-600 p-4 shadow-2xl max-h-[90vh] overflow-y-auto card-surface">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold text-white card-title" id="eventFormTitle">Tambah Acara Baharu</h3>
+          <button onclick="closeEventForm()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <form id="eventForm" class="space-y-3">
+          <input type="hidden" id="editEventId">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Tajuk Tugasan / Acara</label>
+            <input type="text" id="evTitle" required placeholder="cth: Poster Program Kepimpinan Murid" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500">
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Kategori</label>
+              <select id="evCategory" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Status</label>
+              <select id="evStatus" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500">
+                <option value="Belum Mula">Belum Mula</option>
+                <option value="Dalam Proses">Dalam Proses</option>
+                <option value="Siap">Siap</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Tarikh Siaran / Acara</label>
+              <input type="date" id="evDate" required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Tarikh Siap</label>
+              <input type="date" id="evDueDate" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Masa / Slot</label>
+              <input type="text" id="evTime" placeholder="cth: Pagi / 8:00 AM" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">PIC / Tugasan Oleh</label>
+              <input type="text" id="evPic" placeholder="cth: Unit Media" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Pautan Drive / Canva (Pilihan)</label>
+            <input type="url" id="evLink" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Catatan / Penerangan</label>
+            <textarea id="evNote" rows="2" placeholder="Maklumat tambahan..." class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+          <div id="editOnlyActions" class="hidden flex items-center gap-2 pt-1">
+            <button type="button" onclick="duplicateCurrentEvent()" class="flex-1 py-2 rounded-xl bg-amber-600/20 border border-amber-500/40 text-amber-300 text-xs font-bold">Duplikat</button>
+            <button type="button" onclick="deleteCurrentEvent()" class="flex-1 py-2 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-bold">Padam</button>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeEventForm()" class="flex-1 py-2.5 rounded-xl bg-navy-700 text-white text-xs font-semibold">Batal</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl theme-accent-btn text-white text-xs font-bold shadow">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT RECURRING SLOT MODAL -->
+    <div id="recurringFormModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-2xl theme-card-surface border border-navy-600 p-4 shadow-2xl max-h-[90vh] overflow-y-auto card-surface">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-extrabold text-white card-title" id="recFormTitle">Tambah Slot Berulang</h3>
+          <button onclick="closeRecurringForm()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <form id="recurringForm" class="space-y-3">
+          <input type="hidden" id="editRecId">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Tajuk Slot Berulang</label>
+            <input type="text" id="recTitle" required placeholder="cth: Post Motivasi Pagi" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white focus:outline-none focus:border-emerald-500">
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Hari</label>
+              <select id="recDay" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white">
+                <option value="0">Ahad</option>
+                <option value="1">Isnin</option>
+                <option value="2">Selasa</option>
+                <option value="3">Rabu</option>
+                <option value="4">Khamis</option>
+                <option value="5">Jumaat</option>
+                <option value="6">Sabtu</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Waktu / Slot</label>
+              <select id="recTime" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white">
+                <option value="Pagi">Pagi</option>
+                <option value="Petang">Petang</option>
+                <option value="Malam">Malam</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Tarikh Mula</label>
+              <input type="date" id="recStart" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Tarikh Tamat (Pilihan)</label>
+              <input type="date" id="recEnd" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white">
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="checkbox" id="recActive" checked class="w-4 h-4 accent-emerald-500 rounded">
+            <label for="recActive" class="text-xs font-semibold text-slate-200 card-muted">Aktifkan slot ini pada kalendar</label>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 card-muted mb-1">Catatan</label>
+            <textarea id="recNote" rows="2" placeholder="Contoh: Bermula selepas Israk Mikraj..." class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white"></textarea>
+          </div>
+          <div id="recDeleteWrap" class="hidden pt-1">
+            <button type="button" onclick="deleteCurrentRecurring()" class="w-full py-2 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-bold">Padam Slot Berulang</button>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeRecurringForm()" class="flex-1 py-2.5 rounded-xl bg-navy-700 text-white text-xs font-semibold">Batal</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- SETTINGS, BRANDING, CATEGORIES & DATA MODAL -->
+    <div id="settingsModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+      <div class="w-full max-w-md rounded-2xl theme-card-surface border border-navy-600 p-4 shadow-2xl max-h-[90vh] overflow-y-auto card-surface">
+        <div class="flex items-center justify-between mb-3 sticky top-0 bg-inherit pb-2 border-b border-navy-600/50">
+          <h3 class="text-base font-extrabold text-white card-title">⚙️ Tetapan &amp; Urus Data</h3>
+          <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-navy-700 text-white flex items-center justify-center">✕</button>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 1. Branding -->
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">1. Penjenamaan Aplikasi</h4>
+            <div>
+              <label class="block text-[11px] text-slate-300 card-muted mb-1">Tajuk Aplikasi</label>
+              <input type="text" id="setAppTitle" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 card-muted mb-1">Subtajuk Header</label>
+              <input type="text" id="setAppSubtitle" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 card-muted mb-1">Lokasi / Label Zon</label>
+              <input type="text" id="setAppLocation" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 card-muted mb-1">Kredit Footer Menu</label>
+              <input type="text" id="setAppFooter" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white">
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-300 card-muted mb-1">Emoji Logo</label>
+                <input type="text" id="setLogoEmoji" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white text-center">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-300 card-muted mb-1">Muat Naik Logo</label>
+                <input type="file" id="setLogoFile" accept="image/*" class="w-full text-[10px] text-slate-300 file:mr-2 file:py-1.5 file:px-2 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:text-[10px] file:font-bold">
+              </div>
+            </div>
+            <button type="button" onclick="clearCustomLogo()" class="text-[10px] text-rose-300 underline">Buang gambar logo (guna emoji)</button>
+          </div>
+
+          <!-- 2. Countdown Target -->
+          <div class="space-y-2 pt-3 border-t border-navy-600/50">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">2. Sasaran Kiraan Detik (Utama)</h4>
+            <label class="flex items-center gap-2 text-xs text-slate-200 card-muted cursor-pointer">
+              <input type="checkbox" id="setAutoCountdown" class="w-4 h-4 accent-emerald-500 rounded">
+              <span>Auto-Countdown acara terdekat (disarankan)</span>
+            </label>
+            <select id="setCountdownTarget" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-sm text-white"></select>
+          </div>
+
+          <!-- 3. Theme Colors -->
+          <div class="space-y-2 pt-3 border-t border-navy-600/50">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-300">3. Warna Tema</h4>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div>
+                <label class="block text-[10px] text-slate-300 card-muted mb-1">Navy</label>
+                <input type="color" id="colBgNavy" class="w-full h-9 rounded-lg cursor-pointer bg-transparent">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-300 card-muted mb-1">Kad</label>
+                <input type="color" id="colCardSurface" class="w-full h-9 rounded-lg cursor-pointer bg-transparent">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-300 card-muted mb-1">Biru Utama</label>
+                <input type="color" id="colAccentBlue" class="w-full h-9 rounded-lg cursor-pointer bg-transparent">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-300 card-muted mb-1">Emas</label>
+                <input type="color" id="colAccentGold" class="w-full h-9 rounded-lg cursor-pointer bg-transparent">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-300 card-muted mb-1">Zamrud 1</label>
+                <input type="color" id="colEmeraldStart" class="w-full h-9 rounded-lg cursor-pointer bg-transparent">
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-300 card-muted mb-1">Zamrud 2</label>
+                <input type="color" id="colEmeraldEnd" class="w-full h-9 rounded-lg cursor-pointer bg-transparent">
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Categories -->
+          <div class="space-y-2 pt-3 border-t border-navy-600/50">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-purple-300">4. Label &amp; Warna Kategori</h4>
+            <div id="settingsCategoriesList" class="space-y-2"></div>
+          </div>
+
+          <button onclick="saveSettings()" class="w-full py-2.5 rounded-xl theme-accent-btn text-white text-sm font-bold shadow active:scale-95 transition">
+            Simpan Semua Tetapan
+          </button>
+
+          <!-- 5. Data Management -->
+          <div class="space-y-2 pt-3 border-t border-navy-600/50">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-300">5. Urus Data (Backup JSON)</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="exportDataJSON()" class="py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold">⬇️ Eksport JSON</button>
+              <label class="py-2 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-300 text-xs font-bold text-center cursor-pointer">
+                ⬆️ Import JSON
+                <input type="file" id="importJsonInput" accept="application/json" class="hidden" onchange="importDataJSON(event)">
+              </label>
+            </div>
+            <button onclick="resetToDefaultData()" class="w-full py-2 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-bold">
+              ↺ Reset ke Data Asal MATIS Q1 2027
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-lg hidden transition-all"></div>
+
+  </div>
+
+  <script>
+    /*************************************************************
+     * DEFAULT DATA & CONFIGURATION
+     *************************************************************/
+    const STORAGE_KEY = 'matis_kalendar_q1_2027_v2';
+    const TODAY_ISO = '2026-12-20';
+
+    const defaultSettings = {
+      appTitle: 'KALENDAR MATIS',
+      appSubtitle: 'Q1 2027 • Jadual Grafik & Video',
+      appLocation: 'MATIS · Kuala Lumpur · Q1 2027',
+      appFooter: 'KALENDAR MATIS v2.1.0 · Dikemas kini 2026-12-20',
+      logoEmoji: '📅',
+      logoImage: '',
+      autoCountdown: true,
+      countdownTargetId: 'auto',
+      colors: {
+        bgNavy: '#060d21',
+        cardSurface: '#111e44',
+        accentBlue: '#2563eb',
+        accentGold: '#fbbf24',
+        emeraldStart: '#0e6b43',
+        emeraldEnd: '#148554'
+      }
+    };
+
+    const defaultCategories = [
+      { key: 'poster', label: 'Poster', color: '#3b82f6' },
+      { key: 'video', label: 'Video', color: '#a855f7' },
+      { key: 'berulang', label: 'Berulang', color: '#10b981' },
+      { key: 'acara', label: 'Acara', color: '#f59e0b' }
+    ];
+
+    const defaultRecurring = [
+      { id: 'rec-1', title: 'Posting Poster Motivasi', dayOfWeek: 1, time: 'Pagi', startDate: '2027-01-01', endDate: '', active: true, note: 'Rutin mingguan motivasi murid (Isnin pagi).' },
+      { id: 'rec-6', title: 'Posting Poster Motivasi', dayOfWeek: 3, time: 'Pagi', startDate: '2027-01-01', endDate: '', active: true, note: 'Rutin mingguan motivasi murid (Rabu pagi).' },
+      { id: 'rec-2', title: 'Post Infaq Ramadan', dayOfWeek: 1, time: 'Petang', startDate: '2027-01-07', endDate: '', active: true, note: 'Bermula selepas Israk Mikraj (Rabu 6 Jan 2027).' },
+      { id: 'rec-3', title: 'Post Infaq Ramadan', dayOfWeek: 4, time: 'Petang', startDate: '2027-01-07', endDate: '', active: true, note: 'Bermula selepas Israk Mikraj (Rabu 6 Jan 2027).' },
+      { id: 'rec-4', title: 'Story Infaq Fasa 3', dayOfWeek: 2, time: 'Petang', startDate: '2027-01-01', endDate: '', active: true, note: 'Story hebahan Fasa 3.' },
+      { id: 'rec-5', title: 'Story Infaq Fasa 3', dayOfWeek: 5, time: 'Pagi', startDate: '2027-01-01', endDate: '', active: true, note: 'Story hebahan Fasa 3.' }
+    ];
+
+    const defaultEvents = [
+      { id: 'vid-2026', title: 'Video Sorotan Mei–Disember 2026', category: 'video', date: '2027-01-01', dueDate: '2026-12-31', time: 'Pagi', pic: 'Unit Media', link: '', note: 'Siap 31 Dis 2026 untuk tayangan Minggu Silaturahim (1 Jan 2027).', status: 'Belum Mula', done: false },
+      { id: 'ev-1', title: 'Tahun Baharu & Minggu Silaturahim', category: 'acara', date: '2027-01-01', dueDate: '2027-01-01', time: 'Pagi', pic: 'HEM', link: '', note: 'Tayangan Video Sorotan Mei–Disember 2026.', status: 'Belum Mula', done: false },
+      { id: 'ev-2', title: 'Sesi Persekolahan 2027 Bermula (Kumpulan B)', category: 'acara', date: '2027-01-04', dueDate: '2027-01-04', time: 'Pagi', pic: 'Pentadbiran', link: '', note: 'Hari pertama persekolahan sesi 2027.', status: 'Belum Mula', done: false },
+      { id: 'ev-3', title: 'Perhimpunan Perdana', category: 'acara', date: '2027-01-05', dueDate: '2027-01-05', time: 'Pagi', pic: 'Pengurusan', link: '', note: 'Ditempatkan sebelum sambutan Israk Mikraj.', status: 'Belum Mula', done: false },
+      { id: 'ev-4', title: 'Israk Mikraj (Mula Infaq Ramadan)', category: 'acara', date: '2027-01-06', dueDate: '2027-01-06', time: 'Petang', pic: 'Panitia Agama', link: '', note: 'Sambutan Israk Mikraj 6 Januari 2027. Post Infaq Ramadan bermula Khamis 7 Jan 2027.', status: 'Belum Mula', done: false },
+      { id: 'vid-1', title: 'Video Sorotan Bulan Kepimpinan', category: 'video', date: '2027-01-29', dueDate: '2027-01-27', time: 'Petang', pic: 'Unit Media', link: '', note: 'Siaran akhir Januari 2027.', status: 'Belum Mula', done: false },
+      { id: 'vid-2', title: 'Video Sorotan Merentas Desa', category: 'video', date: '2027-02-12', dueDate: '2027-02-10', time: 'Petang', pic: 'Unit Media', link: '', note: '1 minggu selepas acara Merentas Desa.', status: 'Belum Mula', done: false },
+      { id: 'vid-3', title: 'Video Sorotan Program Ramadan', category: 'video', date: '2027-03-05', dueDate: '2027-03-03', time: 'Petang', pic: 'Unit Media', link: '', note: 'Siaran awal Mac 2027.', status: 'Belum Mula', done: false },
+      { id: 'vid-4', title: 'Video Sorotan Amal Islami', category: 'video', date: '2027-03-26', dueDate: '2027-03-24', time: 'Petang', pic: 'Unit Media', link: '', note: '1 minggu selepas acara Amal Islami.', status: 'Belum Mula', done: false },
+      { id: 'pos-01', title: 'Poster 1: Selamat Kembali ke Sekolah (Murid)', category: 'poster', date: '2027-01-04', dueDate: '2027-01-01', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Fokus motivasi pembukaan sesi 2027.', status: 'Belum Mula', done: false },
+      { id: 'pos-02', title: 'Poster 2: Perhimpunan Perdana Murid', category: 'poster', date: '2027-01-05', dueDate: '2027-01-03', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Hebahan awal perhimpunan.', status: 'Belum Mula', done: false },
+      { id: 'pos-03', title: 'Poster 3: Salam Israk Mikraj 1448H', category: 'poster', date: '2027-01-06', dueDate: '2027-01-04', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Sempena sambutan Israk Mikraj (6 Jan 2027).', status: 'Belum Mula', done: false },
+      { id: 'pos-05', title: 'Poster 5: Bengkel Disiplin & Sahsiah Murid', category: 'poster', date: '2027-01-18', dueDate: '2027-01-15', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Slot bimbingan awal tahun.', status: 'Belum Mula', done: false },
+      { id: 'pos-06', title: 'Poster 6: Tips Pengurusan Masa Murid', category: 'poster', date: '2027-01-25', dueDate: '2027-01-22', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Infografik pendidikan.', status: 'Belum Mula', done: false },
+      { id: 'pos-07', title: 'Poster 7: Hebahan Kejohanan Merentas Desa', category: 'poster', date: '2027-02-02', dueDate: '2027-01-30', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Persediaan acara Merentas Desa.', status: 'Belum Mula', done: false },
+      { id: 'pos-08', title: 'Poster 8: Keputusan & Tahniah Merentas Desa', category: 'poster', date: '2027-02-06', dueDate: '2027-02-04', time: 'Petang', pic: 'Pereka Grafik', link: '', note: 'Tahniah kepada semua murid pemenang.', status: 'Belum Mula', done: false },
+      { id: 'pos-09', title: 'Poster 9: Kempen Membaca Perpustakaan Murid', category: 'poster', date: '2027-02-11', dueDate: '2027-02-08', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Galakan NILAM murid.', status: 'Belum Mula', done: false },
+      { id: 'pos-10', title: 'Poster 10: Ambang Ramadan & Persediaan Rohani', category: 'poster', date: '2027-02-16', dueDate: '2027-02-13', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Persediaan menyambut bulan Ramadan.', status: 'Belum Mula', done: false },
+      { id: 'pos-11', title: 'Poster 11: Selamat Menyambut Ramadan 1448H', category: 'poster', date: '2027-02-19', dueDate: '2027-02-16', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Ucapan rasmi MATIS.', status: 'Belum Mula', done: false },
+      { id: 'pos-12', title: 'Poster 12: Jadual Ihya Ramadan Murid', category: 'poster', date: '2027-02-24', dueDate: '2027-02-21', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Aktiviti tadarus & tazkirah murid.', status: 'Belum Mula', done: false },
+      { id: 'pos-13', title: 'Poster 13: Kempen Jom Infaq Ramadan Fasa Akhir', category: 'poster', date: '2027-03-02', dueDate: '2027-02-27', time: 'Petang', pic: 'Pereka Grafik', link: '', note: 'Pecutan sumbangan Ramadan.', status: 'Belum Mula', done: false },
+      { id: 'pos-14', title: 'Poster 14: Nuzul Al-Quran & Kuiz Murid', category: 'poster', date: '2027-03-08', dueDate: '2027-03-05', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Program penghayatan Nuzul Quran.', status: 'Belum Mula', done: false },
+      { id: 'pos-15', title: 'Poster 15: Hebahan Program Amal Islami', category: 'poster', date: '2027-03-15', dueDate: '2027-03-12', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Pertandingan bakat dakwah murid.', status: 'Belum Mula', done: false },
+      { id: 'pos-16', title: 'Poster 16: Tahniah Pemenang Amal Islami', category: 'poster', date: '2027-03-22', dueDate: '2027-03-19', time: 'Petang', pic: 'Pereka Grafik', link: '', note: 'Penghargaan kepada peserta murid.', status: 'Belum Mula', done: false },
+      { id: 'pos-17', title: 'Poster 17: Refleksi Q1 & Persediaan Q2 2027', category: 'poster', date: '2027-03-30', dueDate: '2027-03-27', time: 'Pagi', pic: 'Pereka Grafik', link: '', note: 'Rumusan aktiviti suku pertama.', status: 'Belum Mula', done: false }
+    ];
+
+    let state = {
+      settings: JSON.parse(JSON.stringify(defaultSettings)),
+      categories: JSON.parse(JSON.stringify(defaultCategories)),
+      recurring: JSON.parse(JSON.stringify(defaultRecurring)),
+      events: JSON.parse(JSON.stringify(defaultEvents)),
+      activeTab: 'utama',
+      calYear: 2026,
+      calMonth: 11,
+      calMode: 'month',
+      calFilter: 'all',
+      agendaFilter: 'all',
+      taskTab: 'poster',
+      selectedDate: TODAY_ISO,
+      darkMode: true,
+      quickEdit: false
+    };
+
+    const MONTH_NAMES = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+    const MONTH_SHORT = ['JAN', 'FEB', 'MAC', 'APR', 'MEI', 'JUN', 'JUL', 'OGO', 'SEP', 'OKT', 'NOV', 'DIS'];
+    const DAY_NAMES = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+
+    /*************************************************************
+     * PERSISTENCE & HELPERS
+     *************************************************************/
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed.settings) state.settings = { ...defaultSettings, ...parsed.settings, colors: { ...defaultSettings.colors, ...(parsed.settings.colors || {}) } };
+          if (parsed.categories) state.categories = parsed.categories;
+          if (parsed.recurring) state.recurring = parsed.recurring;
+          if (parsed.events) state.events = parsed.events;
+        } catch (e) {
+          console.error('Gagal baca localStorage', e);
+        }
+      } else {
+        saveData();
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        settings: state.settings,
+        categories: state.categories,
+        recurring: state.recurring,
+        events: state.events
+      }));
+    }
+
+    function getCat(key) {
+      return state.categories.find(c => c.key === key) || { key, label: key, color: '#3b82f6' };
+    }
+
+    function getApproxHijri(isoDate) {
+      const ref = new Date('2026-12-20T00:00:00');
+      const cur = new Date(isoDate + 'T00:00:00');
+      const diffDays = Math.round((cur - ref) / 86400000);
+      const months = ['Muh', 'Saf', 'R.Aw', 'R.Ak', 'J.Aw', 'J.Ak', 'Rej', 'Sya', 'Ram', 'Syw', 'Zulq', 'Zulh'];
+      const fullMonths = ['Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir', 'Jamadilawal', 'Jamadilakhir', 'Rejab', 'Syaaban', 'Ramadan', 'Syawal', 'Zulkaedah', 'Zulhijjah'];
+      let totalDays = 10 + diffDays;
+      let mIdx = 6, y = 1448;
+      while (totalDays > 30) { totalDays -= 30; mIdx++; if (mIdx >= 12) { mIdx = 0; y++; } }
+      while (totalDays <= 0) { mIdx--; if (mIdx < 0) { mIdx = 11; y--; } totalDays += 30; }
+      return { day: totalDays, short: `${totalDays} ${months[mIdx]}`, full: `${totalDays} ${fullMonths[mIdx]} ${y}H` };
+    }
+
+    function getRecurringForDate(isoDate) {
+      const dow = new Date(isoDate + 'T00:00:00').getDay();
+      return state.recurring.filter(r => {
+        if (!r.active) return false;
+        if (Number(r.dayOfWeek) !== dow) return false;
+        if (r.startDate && isoDate < r.startDate) return false;
+        if (r.endDate && isoDate > r.endDate) return false;
+        return true;
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function formatDateLong(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso + 'T00:00:00');
+      return `${DAY_NAMES[d.getDay()]}, ${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function applyBrandingAndColors() {
+      const s = state.settings;
+      const c = s.colors;
+      document.documentElement.style.setProperty('--bg-navy', c.bgNavy);
+      document.documentElement.style.setProperty('--card-surface', c.cardSurface);
+      document.documentElement.style.setProperty('--accent-blue', c.accentBlue);
+      document.documentElement.style.setProperty('--accent-gold', c.accentGold);
+      document.documentElement.style.setProperty('--emerald-start', c.emeraldStart);
+      document.documentElement.style.setProperty('--emerald-end', c.emeraldEnd);
+
+      const parts = s.appTitle.split(' ');
+      if (parts.length > 1) {
+        const last = parts.pop();
+        document.getElementById('headerTitle').innerHTML = `${parts.join(' ')} <span class="theme-gold-text">${last}</span>`;
+      } else {
+        document.getElementById('headerTitle').textContent = s.appTitle;
+      }
+      document.getElementById('headerSubtitle').textContent = s.appSubtitle;
+      document.getElementById('heroLocationText').textContent = s.appLocation;
+      document.getElementById('drawerTitle').textContent = s.appTitle;
+      document.getElementById('drawerSubtitle').textContent = s.appSubtitle;
+      document.getElementById('drawerFooter').textContent = s.appFooter;
+      document.title = s.appTitle;
+
+      const showImg = !!s.logoImage;
+      document.getElementById('headerLogoEmoji').classList.toggle('hidden', showImg);
+      document.getElementById('headerLogoImg').classList.toggle('hidden', !showImg);
+      document.getElementById('drawerLogoEmoji').classList.toggle('hidden', showImg);
+      document.getElementById('drawerLogoImg').classList.toggle('hidden', !showImg);
+      if (showImg) {
+        document.getElementById('headerLogoImg').src = s.logoImage;
+        document.getElementById('drawerLogoImg').src = s.logoImage;
+      } else {
+        document.getElementById('headerLogoEmoji').textContent = s.logoEmoji || '📅';
+        document.getElementById('drawerLogoEmoji').textContent = s.logoEmoji || '📅';
+      }
+    }
+
+    /*************************************************************
+     * NAVIGATION & QUICK EDIT
+     *************************************************************/
+    function switchTab(tab, subTab = null) {
+      state.activeTab = tab;
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = btn.dataset.tab === tab
+          ? 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-blue-600/25 text-blue-300 font-semibold transition'
+          : 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-white transition';
+      });
+      if (tab === 'tugasan' && subTab) setTaskTab(subTab);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function drawerNav(tab, subTab = null) { closeDrawer(); switchTab(tab, subTab); }
+    function openDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('navDrawer').classList.remove('-translate-x-full');
+    }
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('navDrawer').classList.add('-translate-x-full');
+    }
+
+    function toggleQuickEdit() {
+      state.quickEdit = !state.quickEdit;
+      const btn = document.getElementById('quickEditToggleBtn');
+      const banner = document.getElementById('quickEditBanner');
+      if (state.quickEdit) {
+        btn.classList.add('bg-amber-500', 'text-navy-950');
+        banner.classList.remove('hidden');
+        showToast('Mod Sunting Pantas AKTIF');
+      } else {
+        btn.classList.remove('bg-amber-500', 'text-navy-950');
+        banner.classList.add('hidden');
+      }
+    }
+
+    function goToToday() {
+      state.calYear = 2026;
+      state.calMonth = 11;
+      state.selectedDate = TODAY_ISO;
+      renderAll();
+      showToast('Kembali ke 20 Disember 2026');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      state.darkMode = !state.darkMode;
+      html.classList.toggle('dark', state.darkMode);
+      document.getElementById('iconSun').classList.toggle('hidden', !state.darkMode);
+      document.getElementById('iconMoon').classList.toggle('hidden', state.darkMode);
+      applyLightModeAdjustments();
+    }
+
+    function applyLightModeAdjustments() {
+      const isDark = state.darkMode;
+      document.getElementById('mainHeader').style.backgroundColor = isDark ? 'rgba(9, 18, 44, 0.92)' : 'rgba(255, 255, 255, 0.92)';
+      document.getElementById('bottomNav').style.backgroundColor = isDark ? 'rgba(9, 18, 44, 0.95)' : 'rgba(255, 255, 255, 0.95)';
+      document.getElementById('headerTitle').style.color = isDark ? '#ffffff' : '#0f172a';
+      document.getElementById('headerSubtitle').style.color = isDark ? '#bfdbfe' : '#475569';
+      document.querySelectorAll('.card-title').forEach(el => el.style.color = isDark ? '' : '#0f172a');
+      document.querySelectorAll('.card-muted').forEach(el => el.style.color = isDark ? '' : '#475569');
+      document.querySelectorAll('.card-btn').forEach(el => {
+        el.style.backgroundColor = isDark ? '' : '#e2e8f0';
+        el.style.color = isDark ? '' : '#0f172a';
+      });
+    }
+
+    /*************************************************************
+     * RENDERING FUNCTIONS
+     *************************************************************/
+    function renderUtama() {
+      const posters = state.events.filter(e => e.category === 'poster');
+      const videos = state.events.filter(e => e.category === 'video');
+      const allTasks = [...posters, ...videos];
+      const doneTasks = allTasks.filter(t => t.status === 'Siap' || t.done).length;
+      const pct = allTasks.length ? Math.round((doneTasks / allTasks.length) * 100) : 0;
+
+      document.getElementById('statPosterCount').textContent = posters.length;
+      document.getElementById('statPosterLabel').textContent = getCat('poster').label;
+      document.getElementById('statVideoCount').textContent = videos.length;
+      document.getElementById('statVideoLabel').textContent = getCat('video').label;
+      document.getElementById('statRecCount').textContent = state.recurring.filter(r => r.active).length;
+      document.getElementById('statRecLabel').textContent = getCat('berulang').label;
+
+      document.getElementById('homeProgressPercent').textContent = `${pct}%`;
+      document.getElementById('homeProgressBar').style.width = `${pct}%`;
+      document.getElementById('homeProgressText').textContent = `${doneTasks} daripada ${allTasks.length} tugasan telah siap.`;
+
+      let target = null;
+      const useAuto = state.settings.autoCountdown !== false || !state.settings.countdownTargetId || state.settings.countdownTargetId === 'auto';
+      if (!useAuto) {
+        target = state.events.find(e => e.id === state.settings.countdownTargetId);
+      }
+
+      const upcomingAll = state.events
+        .filter(t => t.status !== 'Siap' && !t.done && (t.dueDate || t.date) >= TODAY_ISO)
+        .sort((a, b) => (a.dueDate || a.date).localeCompare(b.dueDate || b.date));
+
+      if (!target) {
+        target = upcomingAll[0];
+      }
+
+      // Dynamically update the 3 key date pills in the emerald hero card
+      const pillsWrap = document.getElementById('heroKeyDatesGrid');
+      if (pillsWrap) {
+        const top3 = upcomingAll.slice(0, 3);
+        if (top3.length) {
+          pillsWrap.innerHTML = top3.map((ev, idx) => {
+            const iso = ev.dueDate || ev.date;
+            const [, m, d] = iso.split('-');
+            const shortDate = `${parseInt(d)} ${MONTH_SHORT[parseInt(m)-1]}`;
+            const shortTitle = ev.title.replace(/^(Poster \d+:|Video Sorotan)\s*/i, '').slice(0, 14);
+            const isHighlight = idx === 2 || (target && ev.id === target.id && idx === 0);
+            return `
+              <div onclick="openDateSheet('${iso}')" class="cursor-pointer rounded-xl p-2.5 text-center transition ${
+                isHighlight ? 'bg-white text-emerald-900 shadow' : 'bg-white/15 hover:bg-white/25 border border-white/15 text-white'
+              }">
+                <div class="text-[10px] uppercase ${isHighlight ? 'font-bold' : 'text-emerald-100 font-semibold'}">${shortDate}</div>
+                <div class="text-xs ${isHighlight ? 'font-extrabold' : 'font-bold'} mt-0.5 truncate">${shortTitle}</div>
+              </div>`;
+          }).join('');
+        } else {
+          pillsWrap.innerHTML = '<div class="col-span-3 text-center text-xs text-emerald-100 py-2">Tiada acara akan datang.</div>';
+        }
+      }
+
+      if (target) {
+        window.currentCountdownId = target.id;
+        window.nextDeadlineISO = target.dueDate || target.date;
+        document.getElementById('nextTaskTitle').textContent = target.title;
+        document.getElementById('nextTaskBadge').textContent = getCat(target.category).label.toUpperCase();
+        document.getElementById('nextTaskDateInfo').textContent = `Tarikh Siap: ${formatDateLong(target.dueDate || target.date)}`;
+      } else {
+        window.currentCountdownId = null;
+        window.nextDeadlineISO = null;
+        document.getElementById('nextTaskTitle').textContent = 'Tiada tugasan tertangguh!';
+        document.getElementById('countdownDisplay').textContent = 'TAHNIAH 🎉';
+      }
+    }
+
+    function editCurrentCountdownTarget() {
+      if (window.currentCountdownId) openEditEventModal(window.currentCountdownId);
+      else openSettingsModal();
+    }
+
+    function updateCountdown() {
+      if (!window.nextDeadlineISO) return;
+      const target = new Date(window.nextDeadlineISO + 'T23:59:59+08:00').getTime();
+      const now = Date.now();
+      let diff = Math.max(0, Math.floor((target - now) / 1000));
+      const days = Math.floor(diff / 86400); diff %= 86400;
+      const hrs = Math.floor(diff / 3600); diff %= 3600;
+      const mins = Math.floor(diff / 60);
+      const secs = diff % 60;
+      document.getElementById('countdownDisplay').textContent =
+        `${days}H ${String(hrs).padStart(2,'0')}J ${String(mins).padStart(2,'0')}M ${String(secs).padStart(2,'0')}S`;
+    }
+
+    function renderFilterPills() {
+      const calWrap = document.getElementById('calFilterPillsContainer');
+      const agWrap = document.getElementById('agendaFilterPillsContainer');
+      const legend = document.getElementById('calLegend');
+
+      const pillHtml = (key, label, activeKey, handlerName) => `
+        <button onclick="${handlerName}('${key}')" class="px-3 py-1 rounded-full text-[11px] font-semibold shrink-0 transition ${
+          activeKey === key ? 'theme-accent-btn text-white shadow' : 'bg-navy-700 text-slate-300 border border-navy-600'
+        }">${label}</button>`;
+
+      calWrap.innerHTML = pillHtml('all', 'Semua', state.calFilter, 'setCalFilter') +
+        state.categories.map(c => pillHtml(c.key, c.label, state.calFilter, 'setCalFilter')).join('');
+
+      agWrap.innerHTML = pillHtml('all', 'Semua', state.agendaFilter, 'setAgendaFilter') +
+        state.categories.filter(c => c.key !== 'berulang').map(c => pillHtml(c.key, c.label, state.agendaFilter, 'setAgendaFilter')).join('');
+
+      legend.innerHTML = state.categories.map(c =>
+        `<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${c.color}"></span>${c.label}</span>`
+      ).join('');
+    }
+
+    function setCalFilter(k) { state.calFilter = k; renderFilterPills(); renderCalendar(); }
+    function setAgendaFilter(k) { state.agendaFilter = k; renderFilterPills(); renderAgenda(); }
+
+    function setCalMode(mode) {
+      state.calMode = mode;
+      const mBtn = document.getElementById('btnModeMonth');
+      const yBtn = document.getElementById('btnModeYear');
+      mBtn.className = mode === 'month' ? 'py-1.5 rounded-lg text-xs font-bold theme-accent-btn text-white shadow transition' : 'py-1.5 rounded-lg text-xs font-semibold text-slate-300';
+      yBtn.className = mode === 'year' ? 'py-1.5 rounded-lg text-xs font-bold theme-accent-btn text-white shadow transition' : 'py-1.5 rounded-lg text-xs font-semibold text-slate-300';
+      document.getElementById('monthlyGridWrapper').classList.toggle('hidden', mode !== 'month');
+      document.getElementById('yearGridWrapper').classList.toggle('hidden', mode === 'month');
+      if (mode === 'year') renderYearView();
+    }
+
+    function renderCalendar() {
+      const y = state.calYear, m = state.calMonth;
+      document.getElementById('calMonthTitle').textContent = `${MONTH_NAMES[m]} ${y}`;
+      const firstDay = new Date(y, m, 1);
+      const lastDay = new Date(y, m + 1, 0);
+      const startIso = `${y}-${String(m+1).padStart(2,'0')}-01`;
+      const endIso = `${y}-${String(m+1).padStart(2,'0')}-${String(lastDay.getDate()).padStart(2,'0')}`;
+      document.getElementById('calHijriRange').textContent = `${getApproxHijri(startIso).full} – ${getApproxHijri(endIso).full}`;
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      const startPad = firstDay.getDay();
+      const prevLast = new Date(y, m, 0).getDate();
+      for (let i = startPad - 1; i >= 0; i--) {
+        const cell = document.createElement('div');
+        cell.className = 'h-14 rounded-xl bg-navy-900/40 p-1 opacity-35 text-[11px] font-semibold';
+        cell.textContent = prevLast - i;
+        grid.appendChild(cell);
+      }
+
+      for (let d = 1; d <= lastDay.getDate(); d++) {
+        const iso = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const hij = getApproxHijri(iso);
+        const dow = new Date(y, m, d).getDay();
+        const isToday = iso === TODAY_ISO;
+        const isWeekend = dow === 0 || dow === 6;
+
+        const dayEvents = state.events.filter(e => e.date === iso);
+        const dayRec = getRecurringForDate(iso);
+
+        let dotColors = [];
+        state.categories.forEach(cat => {
+          if (state.calFilter === 'all' || state.calFilter === cat.key) {
+            if (cat.key === 'berulang') {
+              if (dayRec.length > 0) dotColors.push(cat.color);
+            } else {
+              if (dayEvents.some(e => e.category === cat.key)) dotColors.push(cat.color);
+            }
+          }
+        });
+
+        const cell = document.createElement('button');
+        cell.onclick = () => openDateSheet(iso);
+        cell.className = `h-14 rounded-xl p-1 flex flex-col justify-between items-start text-left border transition active:scale-95 ${
+          isToday ? 'theme-accent-btn border-blue-300 text-white shadow-lg' : 'bg-navy-700/60 border-navy-600/40 hover:border-blue-500/60 card-sub'
+        }`;
+        cell.innerHTML = `
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-extrabold ${!isToday && isWeekend ? 'text-rose-400' : ''}">${d}</span>
+            ${dayEvents.some(e => e.category === 'acara') ? '<span class="text-[9px]">📌</span>' : ''}
+          </div>
+          <span class="text-[9px] leading-none ${isToday ? 'text-blue-100' : 'text-slate-400'}">${hij.short}</span>
+          <div class="flex items-center gap-0.5 mt-0.5">${dotColors.map(col => `<span class="w-1.5 h-1.5 rounded-full" style="background:${col}"></span>`).join('')}</div>
+        `;
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderYearView() {
+      const wrap = document.getElementById('yearGridWrapper');
+      wrap.innerHTML = '';
+      [{ y: 2026, m: 11, label: 'Disember 2026' }, { y: 2027, m: 0, label: 'Januari 2027' }, { y: 2027, m: 1, label: 'Februari 2027' }, { y: 2027, m: 2, label: 'Mac 2027' }]
+        .forEach(item => {
+          const prefix = `${item.y}-${String(item.m+1).padStart(2,'0')}`;
+          const count = state.events.filter(e => e.date.startsWith(prefix)).length;
+          const card = document.createElement('button');
+          card.onclick = () => { state.calYear = item.y; state.calMonth = item.m; setCalMode('month'); renderCalendar(); };
+          card.className = 'rounded-xl bg-navy-700/70 border border-navy-600/60 p-3 text-left hover:border-blue-500 transition card-sub';
+          card.innerHTML = `<div class="text-xs font-extrabold text-white card-title">${item.label}</div><div class="text-[11px] text-blue-300 mt-1">${count} tugasan / acara</div>`;
+          wrap.appendChild(card);
+        });
+    }
+
+    function renderAgenda() {
+      const container = document.getElementById('agendaListContainer');
+      container.innerHTML = '';
+      const filtered = state.events
+        .filter(e => state.agendaFilter === 'all' || e.category === state.agendaFilter)
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      const grouped = {};
+      filtered.forEach(ev => {
+        const [y, m] = ev.date.split('-');
+        const key = `${MONTH_NAMES[parseInt(m)-1]} ${y}`;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(ev);
+      });
+
+      Object.keys(grouped).forEach(monthLabel => {
+        const sec = document.createElement('div');
+        sec.innerHTML = `<h3 class="text-sm font-extrabold text-blue-400 mb-2">${monthLabel}</h3>`;
+        const list = document.createElement('div');
+        list.className = 'space-y-2';
+
+        grouped[monthLabel].forEach(ev => {
+          const [y, m, d] = ev.date.split('-');
+          const cat = getCat(ev.category);
+          const isDone = ev.status === 'Siap' || ev.done;
+          const row = document.createElement('div');
+          row.onclick = () => openEditEventModal(ev.id);
+          row.className = 'cursor-pointer flex items-start gap-3 p-3 rounded-xl bg-navy-700/60 border border-navy-600/50 hover:border-blue-500/50 transition card-sub';
+          row.innerHTML = `
+            <div class="w-12 h-12 rounded-xl bg-navy-950/70 flex flex-col items-center justify-center shrink-0 border border-navy-600/40">
+              <span class="text-base font-extrabold text-white leading-none">${parseInt(d)}</span>
+              <span class="text-[9px] font-bold text-slate-400 mt-0.5">${MONTH_SHORT[parseInt(m)-1]}</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold text-white card-title ${isDone ? 'line-through opacity-60' : ''}">${ev.title}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background:${cat.color}33; color:${cat.color}; border:1px solid ${cat.color}66">${cat.label}</span>
+                <span class="text-[10px] text-slate-400">${ev.status || 'Belum Mula'}</span>
+                ${ev.pic ? `<span class="text-[10px] text-slate-400">· ${ev.pic}</span>` : ''}
+              </div>
+            </div>
+            <span class="text-xs text-slate-400">✎</span>
+          `;
+          list.appendChild(row);
+        });
+        sec.appendChild(list);
+        container.appendChild(sec);
+      });
+    }
+
+    function setTaskTab(tab) {
+      state.taskTab = tab;
+      const pBtn = document.getElementById('taskTabPoster');
+      const vBtn = document.getElementById('taskTabVideo');
+      pBtn.textContent = `${getCat('poster').label} (${state.events.filter(e => e.category === 'poster').length})`;
+      vBtn.textContent = `${getCat('video').label} (${state.events.filter(e => e.category === 'video').length})`;
+      pBtn.className = tab === 'poster' ? 'py-2 rounded-lg text-xs font-bold theme-accent-btn text-white shadow transition' : 'py-2 rounded-lg text-xs font-semibold text-slate-300';
+      vBtn.className = tab === 'video' ? 'py-2 rounded-lg text-xs font-bold bg-purple-600 text-white shadow transition' : 'py-2 rounded-lg text-xs font-semibold text-slate-300';
+      renderTugasan();
+    }
+
+    function renderTugasan() {
+      const items = state.events.filter(e => e.category === state.taskTab).sort((a, b) => a.date.localeCompare(b.date));
+      const done = items.filter(i => i.status === 'Siap' || i.done).length;
+      const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+      document.getElementById('taskProgressLabel').textContent = `Kemajuan ${getCat(state.taskTab).label}`;
+      document.getElementById('taskProgressCount').textContent = `${done}/${items.length} Siap`;
+      document.getElementById('taskProgressBar').style.width = `${pct}%`;
+
+      const container = document.getElementById('taskListContainer');
+      container.innerHTML = '';
+
+      items.forEach(item => {
+        const isDone = item.status === 'Siap' || item.done;
+        const el = document.createElement('div');
+        el.className = 'flex items-start gap-3 p-3 rounded-xl bg-navy-700/60 border border-navy-600/50 card-sub';
+        el.innerHTML = `
+          <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDone('${item.id}')" class="mt-1 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0">
+          <div class="flex-1 min-w-0 cursor-pointer" onclick="openEditEventModal('${item.id}')">
+            <div class="text-sm font-bold text-white card-title ${isDone ? 'line-through opacity-60' : ''}">${item.title}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Siaran: ${item.date} · Siap: <span class="theme-gold-text font-semibold">${item.dueDate || item.date}</span></div>
+            <div class="flex items-center gap-2 mt-1 text-[10px]">
+              <span class="px-1.5 py-0.5 rounded bg-navy-900 text-slate-300">${item.status || 'Belum Mula'}</span>
+              ${item.pic ? `<span class="text-slate-400">PIC: ${item.pic}</span>` : ''}
+            </div>
+          </div>
+          <button onclick="openEditEventModal('${item.id}')" class="p-1.5 rounded-lg bg-navy-800 text-slate-300 hover:text-white text-xs" title="Sunting">✎</button>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    function renderRecurring() {
+      const wrap = document.getElementById('recurringScheduleList');
+      wrap.innerHTML = '';
+      if (!state.recurring.length) {
+        wrap.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Tiada slot berulang. Tekan "+ Slot" untuk tambah.</p>';
+        return;
+      }
+
+      const sorted = [...state.recurring].sort((a, b) => Number(a.dayOfWeek) - Number(b.dayOfWeek));
+      sorted.forEach(r => {
+        const el = document.createElement('div');
+        el.className = `rounded-xl p-3 border transition card-sub ${r.active ? 'bg-navy-700/70 border-navy-600/50' : 'bg-navy-900/50 border-navy-700/40 opacity-60'}`;
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="cursor-pointer flex-1" onclick="openEditRecurringModal('${r.id}')">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${DAY_NAMES[r.dayOfWeek]}</span>
+                <span class="text-[10px] text-slate-300 bg-white/10 px-2 py-0.5 rounded">${r.time}</span>
+                ${!r.active ? '<span class="text-[9px] text-rose-300 font-bold">NYAHAKTIF</span>' : ''}
+              </div>
+              <div class="text-sm font-bold text-white card-title mt-1.5">${r.title}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Mula: ${r.startDate || '-'} ${r.endDate ? `→ Tamat: ${r.endDate}` : ''}</div>
+              ${r.note ? `<p class="text-[10px] text-slate-400/90 mt-1">${r.note}</p>` : ''}
+            </div>
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button onclick="toggleRecurringActive('${r.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold ${r.active ? 'bg-emerald-600 text-white' : 'bg-navy-800 text-slate-300'}">${r.active ? 'Aktif' : 'Off'}</button>
+              <button onclick="openEditRecurringModal('${r.id}')" class="px-2 py-1 rounded-lg bg-navy-800 text-slate-200 text-[10px] font-bold">✎ Edit</button>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(el);
+      });
+    }
+
+    function toggleDone(id) {
+      const ev = state.events.find(e => e.id === id);
+      if (!ev) return;
+      const nowDone = !(ev.status === 'Siap' || ev.done);
+      ev.done = nowDone;
+      ev.status = nowDone ? 'Siap' : 'Belum Mula';
+      saveData();
+      renderAll();
+      showToast(nowDone ? 'Ditanda SIAP!' : 'Ditanda Belum Mula.');
+    }
+
+    function toggleRecurringActive(id) {
+      const r = state.recurring.find(x => x.id === id);
+      if (!r) return;
+      r.active = !r.active;
+      saveData();
+      renderAll();
+      showToast(r.active ? 'Slot diaktifkan' : 'Slot dinyahaktifkan');
+    }
+
+    /*************************************************************
+     * MODALS: DATE SHEET, EVENTS, RECURRING, SETTINGS
+     *************************************************************/
+    function openDateSheet(iso) {
+      state.selectedDate = iso;
+      document.getElementById('sheetDateTitle').textContent = formatDateLong(iso);
+      document.getElementById('sheetHijriTitle').textContent = getApproxHijri(iso).full;
+
+      const list = document.getElementById('sheetItemsList');
+      list.innerHTML = '';
+
+      const evs = state.events.filter(e => e.date === iso || e.dueDate === iso);
+      const recs = getRecurringForDate(iso);
+
+      if (!evs.length && !recs.length) {
+        list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Tiada acara atau tugasan pada tarikh ini.</p>`;
+      }
+
+      evs.forEach(ev => {
+        const cat = getCat(ev.category);
+        const isDone = ev.status === 'Siap' || ev.done;
+        const d = document.createElement('div');
+        d.className = 'p-3 rounded-xl bg-navy-700/70 border border-navy-600/50 flex items-start justify-between gap-2 card-sub';
+        d.innerHTML = `
+          <div class="cursor-pointer flex-1" onclick="closeDateSheet(); openEditEventModal('${ev.id}')">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:${cat.color}33; color:${cat.color}">${cat.label.toUpperCase()}</span>
+            <div class="text-sm font-bold text-white card-title mt-1 ${isDone ? 'line-through opacity-60' : ''}">${ev.title}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Siap: ${ev.dueDate || ev.date} · Status: ${ev.status || 'Belum Mula'}</div>
+            ${ev.link ? `<a href="${ev.link}" target="_blank" onclick="event.stopPropagation()" class="text-[10px] text-blue-400 underline mt-0.5 inline-block">Buka Pautan ↗</a>` : ''}
+          </div>
+          <div class="flex flex-col gap-1">
+            <button onclick="openEditEventModal('${ev.id}'); closeDateSheet();" class="px-2 py-1 rounded-lg bg-navy-900 text-slate-200 text-[10px] font-bold">✎ Edit</button>
+            <button onclick="toggleDone('${ev.id}'); openDateSheet('${iso}')" class="px-2 py-1 rounded-lg text-[10px] font-bold ${isDone ? 'bg-emerald-600 text-white' : 'bg-navy-900 text-slate-300 border border-navy-600'}">${isDone ? 'Siap ✓' : 'Tanda'}</button>
+          </div>
+        `;
+        list.appendChild(d);
+      });
+
+      recs.forEach(r => {
+        const d = document.createElement('div');
+        d.className = 'p-3 rounded-xl bg-emerald-900/30 border border-emerald-500/40 flex items-center justify-between cursor-pointer';
+        d.onclick = () => { closeDateSheet(); openEditRecurringModal(r.id); };
+        d.innerHTML = `
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">BERULANG</span>
+            <div class="text-sm font-bold text-white mt-1">${r.title}</div>
+          </div>
+          <span class="text-xs font-semibold text-emerald-300">${r.time} ✎</span>
+        `;
+        list.appendChild(d);
+      });
+
+      document.getElementById('dateSheetModal').classList.remove('hidden');
+    }
+    function closeDateSheet() { document.getElementById('dateSheetModal').classList.add('hidden'); }
+    function openAddEventFromSheet() { closeDateSheet(); openAddEventModal('acara', state.selectedDate); }
+
+    function populateEventCategorySelect(selectedKey = 'poster') {
+      const sel = document.getElementById('evCategory');
+      sel.innerHTML = state.categories.filter(c => c.key !== 'berulang').map(c =>
+        `<option value="${c.key}" ${c.key === selectedKey ? 'selected' : ''}>${c.label}</option>`
+      ).join('');
+    }
+
+    function openAddEventModal(defaultCat = 'acara', defaultDate = TODAY_ISO) {
+      populateEventCategorySelect(defaultCat);
+      document.getElementById('eventFormTitle').textContent = 'Tambah Acara / Tugasan';
+      document.getElementById('editEventId').value = '';
+      document.getElementById('evTitle').value = '';
+      document.getElementById('evStatus').value = 'Belum Mula';
+      document.getElementById('evDate').value = defaultDate;
+      document.getElementById('evDueDate').value = defaultDate;
+      document.getElementById('evTime').value = '';
+      document.getElementById('evPic').value = '';
+      document.getElementById('evLink').value = '';
+      document.getElementById('evNote').value = '';
+      document.getElementById('editOnlyActions').classList.add('hidden');
+      document.getElementById('eventFormModal').classList.remove('hidden');
+    }
+
+    function openEditEventModal(id) {
+      const ev = state.events.find(e => e.id === id);
+      if (!ev) return;
+      populateEventCategorySelect(ev.category);
+      document.getElementById('eventFormTitle').textContent = 'Sunting Acara / Tugasan';
+      document.getElementById('editEventId').value = ev.id;
+      document.getElementById('evTitle').value = ev.title;
+      document.getElementById('evStatus').value = ev.status || (ev.done ? 'Siap' : 'Belum Mula');
+      document.getElementById('evDate').value = ev.date;
+      document.getElementById('evDueDate').value = ev.dueDate || ev.date;
+      document.getElementById('evTime').value = ev.time || '';
+      document.getElementById('evPic').value = ev.pic || '';
+      document.getElementById('evLink').value = ev.link || '';
+      document.getElementById('evNote').value = ev.note || '';
+      document.getElementById('editOnlyActions').classList.remove('hidden');
+      document.getElementById('eventFormModal').classList.remove('hidden');
+    }
+    function closeEventForm() { document.getElementById('eventFormModal').classList.add('hidden'); }
+
+    function duplicateCurrentEvent() {
+      const id = document.getElementById('editEventId').value;
+      const ev = state.events.find(e => e.id === id);
+      if (!ev) return;
+      const copy = { ...ev, id: 'ev-' + Date.now(), title: ev.title + ' (Salinan)' };
+      state.events.push(copy);
+      saveData();
+      closeEventForm();
+      renderAll();
+      showToast('Item berjaya diduplikat!');
+    }
+
+    function deleteCurrentEvent() {
+      const id = document.getElementById('editEventId').value;
+      if (!id) return;
+      if (!confirm('Anda pasti mahu memadam item ini?')) return;
+      state.events = state.events.filter(e => e.id !== id);
+      saveData();
+      closeEventForm();
+      renderAll();
+      showToast('Item dipadam.');
+    }
+
+    function openAddRecurringModal() {
+      document.getElementById('recFormTitle').textContent = 'Tambah Slot Berulang';
+      document.getElementById('editRecId').value = '';
+      document.getElementById('recTitle').value = '';
+      document.getElementById('recDay').value = '1';
+      document.getElementById('recTime').value = 'Pagi';
+      document.getElementById('recStart').value = '2027-01-01';
+      document.getElementById('recEnd').value = '';
+      document.getElementById('recActive').checked = true;
+      document.getElementById('recNote').value = '';
+      document.getElementById('recDeleteWrap').classList.add('hidden');
+      document.getElementById('recurringFormModal').classList.remove('hidden');
+    }
+
+    function openEditRecurringModal(id) {
+      const r = state.recurring.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('recFormTitle').textContent = 'Sunting Slot Berulang';
+      document.getElementById('editRecId').value = r.id;
+      document.getElementById('recTitle').value = r.title;
+      document.getElementById('recDay').value = String(r.dayOfWeek);
+      document.getElementById('recTime').value = r.time;
+      document.getElementById('recStart').value = r.startDate || '';
+      document.getElementById('recEnd').value = r.endDate || '';
+      document.getElementById('recActive').checked = !!r.active;
+      document.getElementById('recNote').value = r.note || '';
+      document.getElementById('recDeleteWrap').classList.remove('hidden');
+      document.getElementById('recurringFormModal').classList.remove('hidden');
+    }
+    function closeRecurringForm() { document.getElementById('recurringFormModal').classList.add('hidden'); }
+
+    function deleteCurrentRecurring() {
+      const id = document.getElementById('editRecId').value;
+      if (!id || !confirm('Padam slot berulang ini?')) return;
+      state.recurring = state.recurring.filter(r => r.id !== id);
+      saveData();
+      closeRecurringForm();
+      renderAll();
+      showToast('Slot berulang dipadam.');
+    }
+
+    function openSettingsModal() {
+      const s = state.settings;
+      document.getElementById('setAppTitle').value = s.appTitle;
+      document.getElementById('setAppSubtitle').value = s.appSubtitle;
+      document.getElementById('setAppLocation').value = s.appLocation;
+      document.getElementById('setAppFooter').value = s.appFooter;
+      document.getElementById('setLogoEmoji').value = s.logoEmoji || '📅';
+
+      document.getElementById('colBgNavy').value = s.colors.bgNavy;
+      document.getElementById('colCardSurface').value = s.colors.cardSurface;
+      document.getElementById('colAccentBlue').value = s.colors.accentBlue;
+      document.getElementById('colAccentGold').value = s.colors.accentGold;
+      document.getElementById('colEmeraldStart').value = s.colors.emeraldStart;
+      document.getElementById('colEmeraldEnd').value = s.colors.emeraldEnd;
+
+      // Countdown target selector
+      const autoCheck = document.getElementById('setAutoCountdown');
+      if (autoCheck) autoCheck.checked = s.autoCountdown !== false && (s.countdownTargetId === 'auto' || !s.countdownTargetId);
+      const sel = document.getElementById('setCountdownTarget');
+      sel.innerHTML = `<option value="auto" ${s.countdownTargetId === 'auto' ? 'selected' : ''}>Automatik (Tugasan / Acara Terdekat)</option>` +
+        state.events.map(e => `<option value="${e.id}" ${s.countdownTargetId === e.id ? 'selected' : ''}>${e.title} (${e.dueDate || e.date})</option>`).join('');
+
+      // Categories list
+      document.getElementById('settingsCategoriesList').innerHTML = state.categories.map((c, idx) => `
+        <div class="flex items-center gap-2">
+          <input type="color" data-cat-color="${idx}" value="${c.color}" class="w-10 h-9 rounded-lg cursor-pointer bg-transparent shrink-0">
+          <input type="text" data-cat-label="${idx}" value="${c.label}" class="flex-1 px-3 py-2 rounded-xl bg-navy-950 border border-navy-600 text-xs text-white">
+        </div>
+      `).join('');
+
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+    function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
+
+    function clearCustomLogo() {
+      state.settings.logoImage = '';
+      saveData();
+      applyBrandingAndColors();
+      showToast('Logo gambar dibuang.');
+    }
+
+    function saveSettings() {
+      const s = state.settings;
+      s.appTitle = document.getElementById('setAppTitle').value.trim() || 'KALENDAR MATIS';
+      s.appSubtitle = document.getElementById('setAppSubtitle').value.trim();
+      s.appLocation = document.getElementById('setAppLocation').value.trim();
+      s.appFooter = document.getElementById('setAppFooter').value.trim();
+      s.logoEmoji = document.getElementById('setLogoEmoji').value.trim() || '📅';
+      const autoCheck = document.getElementById('setAutoCountdown');
+      s.autoCountdown = autoCheck ? autoCheck.checked : true;
+      s.countdownTargetId = s.autoCountdown ? 'auto' : document.getElementById('setCountdownTarget').value;
+      s.colors = {
+        bgNavy: document.getElementById('colBgNavy').value,
+        cardSurface: document.getElementById('colCardSurface').value,
+        accentBlue: document.getElementById('colAccentBlue').value,
+        accentGold: document.getElementById('colAccentGold').value,
+        emeraldStart: document.getElementById('colEmeraldStart').value,
+        emeraldEnd: document.getElementById('colEmeraldEnd').value
+      };
+
+      document.querySelectorAll('[data-cat-label]').forEach(inp => {
+        const i = Number(inp.dataset.catLabel);
+        if (state.categories[i]) state.categories[i].label = inp.value.trim() || state.categories[i].label;
+      });
+      document.querySelectorAll('[data-cat-color]').forEach(inp => {
+        const i = Number(inp.dataset.catColor);
+        if (state.categories[i]) state.categories[i].color = inp.value;
+      });
+
+      saveData();
+      applyBrandingAndColors();
+      renderAll();
+      closeSettingsModal();
+      showToast('Semua tetapan disimpan!');
+    }
+
+    function exportDataJSON() {
+      const payload = JSON.stringify({
+        settings: state.settings,
+        categories: state.categories,
+        recurring: state.recurring,
+        events: state.events
+      }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kalendar-matis-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON dimuat turun!');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.settings) state.settings = parsed.settings;
+          if (parsed.categories) state.categories = parsed.categories;
+          if (parsed.recurring) state.recurring = parsed.recurring;
+          if (parsed.events) state.events = parsed.events;
+          saveData();
+          applyBrandingAndColors();
+          renderAll();
+          closeSettingsModal();
+          showToast('Data JSON berjaya diimport!');
+        } catch (err) {
+          alert('Fail JSON tidak sah.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaultData() {
+      if (!confirm('Reset SEMUA data & tetapan kembali ke data asal MATIS Q1 2027?')) return;
+      state.settings = JSON.parse(JSON.stringify(defaultSettings));
+      state.categories = JSON.parse(JSON.stringify(defaultCategories));
+      state.recurring = JSON.parse(JSON.stringify(defaultRecurring));
+      state.events = JSON.parse(JSON.stringify(defaultEvents));
+      saveData();
+      applyBrandingAndColors();
+      renderAll();
+      closeSettingsModal();
+      showToast('Berjaya reset ke data asal!');
+    }
+
+    function openSearchModal() {
+      document.getElementById('searchModal').classList.remove('hidden');
+      document.getElementById('searchInput').focus();
+      renderSearch('');
+    }
+    function closeSearchModal() { document.getElementById('searchModal').classList.add('hidden'); }
+    function renderSearch(q) {
+      const res = document.getElementById('searchResults');
+      const query = q.trim().toLowerCase();
+      const matches = state.events.filter(e =>
+        e.title.toLowerCase().includes(query) ||
+        (e.note || '').toLowerCase().includes(query) ||
+        (e.pic || '').toLowerCase().includes(query) ||
+        e.category.includes(query)
+      );
+      if (!matches.length) {
+        res.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">Tiada hasil ditemui.</p>';
+        return;
+      }
+      res.innerHTML = matches.slice(0, 15).map(ev => `
+        <button onclick="closeSearchModal(); openEditEventModal('${ev.id}')" class="w-full text-left p-2.5 rounded-xl bg-navy-700/60 hover:bg-navy-700 border border-navy-600/40 card-sub">
+          <div class="text-xs font-bold text-white card-title">${ev.title}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${ev.date} · ${getCat(ev.category).label} · ${ev.status || 'Belum Mula'}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderFilterPills();
+      renderUtama();
+      renderCalendar();
+      renderAgenda();
+      renderTugasan();
+      renderRecurring();
+      applyLightModeAdjustments();
+    }
+
+    /*************************************************************
+     * EVENT LISTENERS
+     *************************************************************/
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+    document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+    document.getElementById('openSearchBtn').addEventListener('click', openSearchModal);
+    document.getElementById('searchInput').addEventListener('input', e => renderSearch(e.target.value));
+
+    document.getElementById('prevMonthBtn').addEventListener('click', () => {
+      state.calMonth--; if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; } renderCalendar();
+    });
+    document.getElementById('nextMonthBtn').addEventListener('click', () => {
+      state.calMonth++; if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; } renderCalendar();
+    });
+
+    document.getElementById('setLogoFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.settings.logoImage = ev.target.result;
+        applyBrandingAndColors();
+        showToast('Gambar logo dipilih (tekan Simpan).');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('eventForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('editEventId').value;
+      const statusVal = document.getElementById('evStatus').value;
+      const data = {
+        id: id || 'ev-' + Date.now(),
+        title: document.getElementById('evTitle').value.trim(),
+        category: document.getElementById('evCategory').value,
+        status: statusVal,
+        done: statusVal === 'Siap',
+        date: document.getElementById('evDate').value,
+        dueDate: document.getElementById('evDueDate').value || document.getElementById('evDate').value,
+        time: document.getElementById('evTime').value.trim(),
+        pic: document.getElementById('evPic').value.trim(),
+        link: document.getElementById('evLink').value.trim(),
+        note: document.getElementById('evNote').value.trim()
+      };
+      if (id) {
+        const idx = state.events.findIndex(x => x.id === id);
+        if (idx > -1) state.events[idx] = data;
+        showToast('Tugasan dikemas kini!');
+      } else {
+        state.events.push(data);
+        showToast('Acara baharu ditambah!');
+      }
+      saveData();
+      closeEventForm();
+      renderAll();
+    });
+
+    document.getElementById('recurringForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('editRecId').value;
+      const data = {
+        id: id || 'rec-' + Date.now(),
+        title: document.getElementById('recTitle').value.trim(),
+        dayOfWeek: Number(document.getElementById('recDay').value),
+        time: document.getElementById('recTime').value,
+        startDate: document.getElementById('recStart').value,
+        endDate: document.getElementById('recEnd').value,
+        active: document.getElementById('recActive').checked,
+        note: document.getElementById('recNote').value.trim()
+      };
+      if (id) {
+        const idx = state.recurring.findIndex(x => x.id === id);
+        if (idx > -1) state.recurring[idx] = data;
+        showToast('Slot berulang dikemas kini!');
+      } else {
+        state.recurring.push(data);
+        showToast('Slot berulang ditambah!');
+      }
+      saveData();
+      closeRecurringForm();
+      renderAll();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      applyBrandingAndColors();
+      renderAll();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
