@@ -1776,6 +1776,9 @@
       setInterval(updateCountdown, 1000);
       syncFromCloud();
     });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
   </script>
 </body>
 </html>
